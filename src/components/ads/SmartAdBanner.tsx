@@ -33,10 +33,7 @@ export default function SmartAdBanner({
     currentPath.includes("/payment") ||
     currentPath.includes("/store/payment") ||
     currentPath.includes("/checkout") ||
-    currentPath.includes("/feed") ||
     currentPath.includes("/support/chat");
-
-  if (isExcluded || isDismissed) return null;
 
   // بررسی حافظه مرورگر برای عدم نمایش بنرهای بسته شده
   useEffect(() => {
@@ -97,7 +94,9 @@ export default function SmartAdBanner({
 
   if (isExcluded || isDismissed) return null;
 
-  const handleDismiss = () => {
+  const handleDismiss = (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
     setIsDismissed(true);
     if (typeof window !== "undefined") {
       if (slotType === "sticky-bottom") {

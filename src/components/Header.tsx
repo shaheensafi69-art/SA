@@ -272,13 +272,6 @@ export default function Header() {
       isDropdown: false
     },
     {
-      id: "feed",
-      name: t.feed,
-      path: "/feed",
-      icon: <Rss size={15} />,
-      isDropdown: false
-    },
-    {
       id: "learn",
       name: t.learn,
       icon: <BookMarked size={15} />,

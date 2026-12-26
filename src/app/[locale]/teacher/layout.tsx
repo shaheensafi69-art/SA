@@ -147,12 +147,6 @@ export default function TeacherLayout({ children }: { children: React.ReactNode 
       icon: <LayoutDashboard size={22} />,
     },
     {
-      id: "feed",
-      name: t.teacher?.feed || (isRtl ? "فید آکادمی" : "Academy Feed"),
-      path: `/${currentLocale}/feed`,
-      icon: <Rss size={22} />,
-    },
-    {
       id: "announcements",
       name: t.teacher?.announcements || (isRtl ? "اطلاعیه‌ها" : "Announcements"),
       path: `/${currentLocale}/teacher/announcements`,
@@ -700,15 +694,15 @@ export default function TeacherLayout({ children }: { children: React.ReactNode 
           </Link>
 
           <Link
-            href={`/${currentLocale}/feed`}
+            href={`/${currentLocale}/teacher/live-classes`}
             className="relative flex flex-col items-center justify-center w-[20%] h-full group"
           >
-            <Rss
+            <Video
               size={20}
-              className={pathname.startsWith(`/${currentLocale}/feed`) ? "text-pink-400" : "text-neutral-500"}
+              className={pathname.startsWith(`/${currentLocale}/teacher/live-classes`) ? "text-red-400" : "text-neutral-500"}
             />
             <span className="text-[8px] font-bold uppercase mt-1 truncate max-w-full">
-              {t.teacher?.feed || (isRtl ? "فید" : "Feed")}
+              {isRtl ? "زنده" : "Live"}
             </span>
           </Link>
 

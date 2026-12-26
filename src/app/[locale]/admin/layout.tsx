@@ -162,7 +162,6 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const menuItems: AdminMenuItem[] = [
     // Core
     { id: "overview", name: t.admin?.overview || (isRtl ? "مرکز فرماندهی" : "Overview"), path: `/${currentLocale}/admin`, icon: LayoutDashboard, category: "core" },
-    { id: "feed", name: t.admin?.feed || (isRtl ? "فید آکادمی" : "Community Feed"), path: `/${currentLocale}/feed`, icon: Rss, category: "core" },
     
     // Academics
     { id: "courses", name: t.admin?.courses || (isRtl ? "دوره‌های آموزشی" : "Courses"), path: `/${currentLocale}/admin/courses`, icon: BookOpen, category: "academics" },

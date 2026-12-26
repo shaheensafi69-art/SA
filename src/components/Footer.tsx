@@ -67,7 +67,7 @@ export default function Footer() {
   const currentPath = pathname || (typeof window !== "undefined" ? window.location.pathname : "");
 
   // Route exclusions - مسدودسازی فوری و قطعی فوتر در تمام پورتال‌ها و صفحات اختصاصی
-  const hideFooterRoutes = ["/student", "/dashboard", "/login", "/register", "/admin", "/teacher", "/feed"];
+  const hideFooterRoutes = ["/student", "/dashboard", "/login", "/register", "/admin", "/teacher"];
   const shouldHideFooter = hideFooterRoutes.some(route => currentPath.includes(route));
 
   if (shouldHideFooter) return null;

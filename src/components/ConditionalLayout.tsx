@@ -26,11 +26,10 @@ export default function ConditionalLayout({
   const isStudentRoute = Boolean(path.includes("/student") || path.includes("/dashboard"));
   const isAdminRoute = Boolean(path.includes("/admin"));
   const isTeacherRoute = Boolean(path.includes("/teacher"));
-  const isFeedRoute = Boolean(path.includes("/feed"));
   const isAuthRoute = Boolean(path.includes("/login") || path.includes("/register") || path.includes("/forgot-password") || path.includes("/reset-password"));
 
   const isPortal = isStudentRoute || isAdminRoute || isTeacherRoute;
-  const isHiddenLayout = isPortal || isAuthRoute || isFeedRoute;
+  const isHiddenLayout = isPortal || isAuthRoute;
 
   // ۱. برای پورتال دانش‌آموز (و سایر پورتال‌ها)، هیچ هیدر، فوتر یا تبلیغاتی رندر نمی‌شود و پدینگ صفر است
   if (isPortal || isStudentRoute) {

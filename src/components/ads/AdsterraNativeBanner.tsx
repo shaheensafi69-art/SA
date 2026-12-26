@@ -29,14 +29,11 @@ export default function AdsterraNativeBanner({
   const currentPath = pathname || (typeof window !== "undefined" ? window.location.pathname : "");
 
   // مسدودسازی ۱۰۰٪ در بخش استودنت و تمام پورتال‌ها
-  if (
+  const isExcluded =
     currentPath.includes("/student") ||
     currentPath.includes("/dashboard") ||
     currentPath.includes("/admin") ||
-    currentPath.includes("/teacher")
-  ) {
-    return null;
-  }
+    currentPath.includes("/teacher");
 
   const activeBadge = title || badgeLabel || "Verified Partner";
   const activeCategory = niche || category;
@@ -45,7 +42,7 @@ export default function AdsterraNativeBanner({
   const scriptInjectedRef = useRef(false);
 
   useEffect(() => {
-    if (isDismissed) return;
+    if (isExcluded || isDismissed) return;
     const container = containerRef.current;
     if (!container) return;
 
@@ -75,9 +72,9 @@ export default function AdsterraNativeBanner({
         }
       } catch (e) {}
     };
-  }, [isDismissed]);
+  }, [isExcluded, isDismissed]);
 
-  if (isDismissed) return null;
+  if (isExcluded || isDismissed) return null;
 
   const innerWidget = (
     <div

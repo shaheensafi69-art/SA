@@ -57,12 +57,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     router.replace(`/${currentLocale}/login`);
   };
 
-  const myProfilePath = userProfile?.id ? `/${currentLocale}/feed/profile/${userProfile.id}` : `/${currentLocale}/feed/profile`;
-
   const menuItems = [
     { id: "overview", name: t.dashboard.overview, path: `/${currentLocale}/student`, icon: <LayoutDashboard size={22} /> },
-    { id: "feed", name: t.dashboard.feed, path: `/${currentLocale}/feed`, icon: <Rss size={22} /> },
-    { id: "profile", name: t.dashboard.myProfile, path: myProfilePath, icon: <User size={22} /> },
     { id: "notifications", name: isRtl ? "اعلانات و رویدادها" : "Notifications", path: `/${currentLocale}/student/notifications`, icon: <Bell size={22} /> },
     { id: "announcements", name: t.dashboard.announcements, path: `/${currentLocale}/student/announcements`, icon: <Megaphone size={22} /> },
     { id: "liveCampus", name: t.dashboard.liveCampus, path: `/${currentLocale}/student/live-classes`, icon: <Video size={22} /> },
@@ -148,11 +144,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               );
             }
 
-            const isActive = item.id === "profile"
-              ? pathname.includes(`/${currentLocale}/feed/profile`)
-              : item.path === `/${currentLocale}/student`
-                ? pathname === `/${currentLocale}/student`
-                : pathname.startsWith(item.path);
+            const isActive = item.path === `/${currentLocale}/student`
+              ? pathname === `/${currentLocale}/student`
+              : pathname.startsWith(item.path);
 
             return (
               <Link
@@ -233,9 +227,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             <LayoutDashboard size={20} className={pathname === `/${currentLocale}/student` ? "text-white" : "text-neutral-500"} />
             <span className="text-[8px] font-bold uppercase mt-1">{t.dashboard.overview}</span>
           </Link>
-          <Link href={`/${currentLocale}/feed`} className="relative flex flex-col items-center justify-center w-[25%] h-full group">
-            <Rss size={20} className={pathname.startsWith(`/${currentLocale}/feed`) ? "text-[#C2185B]" : "text-neutral-500"} />
-            <span className="text-[8px] font-bold uppercase mt-1">{t.dashboard.feed}</span>
+          <Link href={`/${currentLocale}/student/assignments`} className="relative flex flex-col items-center justify-center w-[25%] h-full group">
+            <FileText size={20} className={pathname.includes("/student/assignments") ? "text-[#C2185B]" : "text-neutral-500"} />
+            <span className="text-[8px] font-bold uppercase mt-1">{t.dashboard.assignments}</span>
           </Link>
           <Link href={`/${currentLocale}/student/live-classes`} className="relative flex flex-col items-center justify-center w-[25%] h-full group">
             <Video size={20} className={pathname.includes("/student/live-classes") ? "text-red-500" : "text-neutral-500"} />
@@ -260,7 +254,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           <div className="flex-1 overflow-y-auto p-5 custom-scrollbar space-y-6">
             <div className="grid grid-cols-2 gap-3.5">
               {menuItems.map((item) => {
-                const isActive = item.id === "profile" ? pathname.includes(`/${currentLocale}/feed/profile`) : item.path !== "#" && pathname.startsWith(item.path);
+                const isActive = item.path !== "#" && pathname.startsWith(item.path);
                 const colorClasses = getMenuColor(item.id);
                 if (item.disabled) {
                   return (
