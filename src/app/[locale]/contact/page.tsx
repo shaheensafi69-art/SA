@@ -342,18 +342,30 @@ export default function ContactPage() {
               <div className="w-14 h-14 rounded-2xl bg-blue-500/10 flex items-center justify-center text-blue-400 shrink-0 border border-blue-500/20 group-hover:scale-105 transition-transform">
                 <Mail size={26} />
               </div>
-              <div className="space-y-2">
+              <div className="space-y-3 flex-1">
                 <div className="text-[11px] text-neutral-400 font-mono uppercase tracking-wider font-bold">
                   {dirLabels.centralEmail}
                 </div>
-                <div>
-                  <a 
-                    href="mailto:info@safiacademy.org" 
-                    className="text-lg sm:text-2xl font-black text-white hover:text-yellow-400 transition-colors break-all flex items-center gap-2"
-                  >
-                    info@safiacademy.org
-                    <ArrowUpRight size={18} className="text-neutral-500 group-hover:text-yellow-400 transition-colors" />
-                  </a>
+                <div className="grid grid-cols-1 gap-2 pt-1">
+                  {[
+                    { dept: "General Info", email: "info@safiacademy.org" },
+                    { dept: "Support", email: "support@safiacademy.org" },
+                    { dept: "Admissions", email: "admissions@safiacademy.org" },
+                    { dept: "Billing", email: "billing@safiacademy.org" },
+                    { dept: "Legal & Partnerships", email: "contact@safiacademy.org" },
+                  ].map((item) => (
+                    <a
+                      key={item.email}
+                      href={`mailto:${item.email}`}
+                      className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/5 hover:border-yellow-500/30 transition-all group/mail"
+                    >
+                      <span className="text-[11px] text-neutral-400 font-semibold">{item.dept}</span>
+                      <span className="text-xs sm:text-sm font-bold text-white group-hover/mail:text-yellow-400 transition-colors flex items-center gap-1.5 break-all">
+                        {item.email}
+                        <ArrowUpRight size={14} className="text-neutral-500 group-hover/mail:text-yellow-400 shrink-0" />
+                      </span>
+                    </a>
+                  ))}
                 </div>
                 <p className="text-neutral-400 text-xs leading-relaxed">
                   {dirLabels.emailDesc}

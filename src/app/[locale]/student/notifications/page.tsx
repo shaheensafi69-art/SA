@@ -42,7 +42,7 @@ export default function StudentNotificationsPage() {
 
   const [isLoading, setIsLoading] = useState(true);
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
-  const [filterType, setFilterType] = useState<"all" | "unread" | "academic" | "social">("all");
+  const [filterType, setFilterType] = useState<"all" | "unread" | "academic">("all");
   const [isUpdating, setIsUpdating] = useState(false);
 
   useEffect(() => {
@@ -126,9 +126,6 @@ export default function StudentNotificationsPage() {
       if (filterType === "unread") return !item.is_read;
       if (filterType === "academic") {
         return ["assignment", "quiz", "grade", "live_class", "course"].includes(item.notification_type || "");
-      }
-      if (filterType === "social") {
-        return ["like", "comment", "like_comment", "follow"].includes(item.notification_type || "");
       }
       return true;
     });
@@ -227,12 +224,6 @@ export default function StudentNotificationsPage() {
                 className={`px-3 py-1.5 rounded-lg font-bold transition-colors cursor-pointer ${filterType === "academic" ? "bg-white/10 text-white" : "text-neutral-400 hover:text-white"}`}
               >
                 {isRtl ? "آموزشی و درسی" : "Academic"}
-              </button>
-              <button
-                onClick={() => setFilterType("social")}
-                className={`px-3 py-1.5 rounded-lg font-bold transition-colors cursor-pointer ${filterType === "social" ? "bg-white/10 text-white" : "text-neutral-400 hover:text-white"}`}
-              >
-                {isRtl ? "شبکه و سوشیال" : "Social Feed"}
               </button>
             </div>
           </div>

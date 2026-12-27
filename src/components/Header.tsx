@@ -8,7 +8,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   ChevronDown, ArrowRight, LogOut, LayoutDashboard, Settings, Mail, Globe,
   Sparkles, BookOpen, GraduationCap, Building2, HandHeart, X, Briefcase,
-  BookMarked, Landmark, Server, Code2, Rss, ShoppingCart
+  BookMarked, Landmark, Server, Code2, ShoppingCart
 } from "lucide-react";
 import { getBrandTranslation } from "@/utils/brandTranslations";
 
@@ -38,7 +38,7 @@ const languages = [
 // دیکشنری ۱۹ زبانه برای ترجمه داینامیک کل هدر
 const translations: Record<string, any> = {
   en: {
-    home: "Home", feed: "Feed", learn: "Learn", academy: "Academy", corporate: "Corporate",
+    home: "Home", learn: "Learn", academy: "Academy", corporate: "Corporate",
     courses: "Courses", blog: "Blog", scholarships: "Scholarships",
     partners: "Our Partners", donate: "Donate", about: "About", contact: "Contact",
     instructorApplication: "Teach With Us",
@@ -48,7 +48,7 @@ const translations: Record<string, any> = {
     welcome: "Welcome,", selectLang: "Select Language", editProfile: "Edit Profile", signedInAs: "Signed in as"
   },
   fa: {
-    home: "خانه", feed: "فید سوشال", learn: "آموزش", academy: "آکادمی", corporate: "شرکتی",
+    home: "خانه", learn: "آموزش", academy: "آکادمی", corporate: "شرکتی",
     courses: "کورس‌ها", blog: "بلاگ", scholarships: "بورسیه‌ها",
     partners: "شرکای ما", donate: "کمک مالی", about: "درباره ما", contact: "تماس",
     instructorApplication: "درخواست تدریس (استادی)",
@@ -58,7 +58,7 @@ const translations: Record<string, any> = {
     welcome: "خوش آمدید،", selectLang: "انتخاب زبان آکادمی", editProfile: "ویرایش پروفایل", signedInAs: "وارد شده با"
   },
   ps: {
-    home: "کورپاڼه", feed: "سوشل فېډ", learn: "زده کړه", academy: "اکاډمۍ", corporate: "شرکتی",
+    home: "کورپاڼه", learn: "زده کړه", academy: "اکاډمۍ", corporate: "شرکتی",
     courses: "کورسونه", blog: "بلاګ", scholarships: "بورسیې",
     partners: "زموږ شریکان", donate: "مرسته", about: "زموږ په اړه", contact: "اړیکه",
     instructorApplication: "د ښوونکي غوښتنلیک",
@@ -68,7 +68,7 @@ const translations: Record<string, any> = {
     welcome: "ښه راغلاست،", selectLang: "د اکاډمۍ ژبه غوره کړئ", editProfile: "پروفایل ایډیټ کړئ", signedInAs: "ننوتل شوی په توګه"
   },
   ru: {
-    home: "Главная", feed: "Лента", learn: "Обучение", academy: "Академия", corporate: "Корпоративным",
+    home: "Главная", learn: "Обучение", academy: "Академия", corporate: "Корпоративным",
     courses: "Курсы", blog: "Блог", scholarships: "Стипендии",
     partners: "Партнеры", donate: "Пожертвовать", about: "О нас", contact: "Контакты",
     instructorApplication: "Преподавать у нас",
@@ -78,7 +78,7 @@ const translations: Record<string, any> = {
     welcome: "Добро пожаловать,", selectLang: "Выбрать язык", editProfile: "Редактировать профиль", signedInAs: "Вы вошли как"
   },
   tr: {
-    home: "Ana Sayfa", feed: "Sosyal Akış", learn: "Öğren", academy: "Akademi", corporate: "Kurumsal",
+    home: "Ana Sayfa", learn: "Öğren", academy: "Akademi", corporate: "Kurumsal",
     courses: "Kurslar", blog: "Blog", scholarships: "Burslar",
     partners: "Ortaklarımız", donate: "Bağış Yap", about: "Hakkımızda", contact: "İletişim",
     instructorApplication: "Eğitmen Olun",
@@ -88,7 +88,7 @@ const translations: Record<string, any> = {
     welcome: "Hoş geldiniz,", selectLang: "Dil Seçiniz", editProfile: "Profili Düzenle", signedInAs: "Giriş yapılan hesap"
   },
   de: {
-    home: "Startseite", feed: "Feed", learn: "Lernen", academy: "Akademie", corporate: "Unternehmen",
+    home: "Startseite", learn: "Lernen", academy: "Akademie", corporate: "Unternehmen",
     courses: "Kurse", blog: "Blog", scholarships: "Stipendien",
     partners: "Unsere Partner", donate: "Spenden", about: "Über uns", contact: "Kontakt",
     instructorApplication: "Dozent werden",
@@ -98,7 +98,7 @@ const translations: Record<string, any> = {
     welcome: "Willkommen,", selectLang: "Sprache auswählen", editProfile: "Profil bearbeiten", signedInAs: "Angemeldet als"
   },
   fr: {
-    home: "Accueil", feed: "Flux Social", learn: "Apprendre", academy: "Académie", corporate: "Entreprise",
+    home: "Accueil", learn: "Apprendre", academy: "Académie", corporate: "Entreprise",
     courses: "Cours", blog: "Blog", scholarships: "Bourses",
     partners: "Nos Partenaires", donate: "Faire un don", about: "À propos", contact: "Contact",
     instructorApplication: "Devenir Formateur",
@@ -108,7 +108,7 @@ const translations: Record<string, any> = {
     welcome: "Bienvenue,", selectLang: "Choisir la langue", editProfile: "Modifier le profil", signedInAs: "Connecté en tant que"
   },
   ar: {
-    home: "الرئيسية", feed: "الخلاصة", learn: "التعليم", academy: "الأكاديمية", corporate: "الشركات",
+    home: "الرئيسية", learn: "التعليم", academy: "الأكاديمية", corporate: "الشركات",
     courses: "الدورات", blog: "المدونة", scholarships: "المنح الدراسية",
     partners: "شركاؤنا", donate: "تبرع", about: "عن الأكاديمية", contact: "اتصل بنا",
     instructorApplication: "انضم كمعلم",
@@ -118,7 +118,7 @@ const translations: Record<string, any> = {
     welcome: "مرحباً،", selectLang: "اختر اللغة", editProfile: "تعديل الملف الشخصي", signedInAs: "مسجل الدخول باسم"
   },
   ur: {
-    home: "ہوم", feed: "سوشل فیڈ", learn: "سیکھیں", academy: "اکیڈمی", corporate: "کارپوریٹ",
+    home: "ہوم", learn: "سیکھیں", academy: "اکیڈمی", corporate: "کارپوریٹ",
     courses: "کورسز", blog: "بلاگ", scholarships: "اسکالرشپ",
     partners: "ہمارے شراکت دار", donate: "عطیہ", about: "ہمارے بارے میں", contact: "رابطہ",
     instructorApplication: "استاد بنیں (درخواست)",
@@ -128,7 +128,7 @@ const translations: Record<string, any> = {
     welcome: "خوش آمدید،", selectLang: "اکیڈمی کی زبان منتخب کریں", editProfile: "پروفایل میں ترمیم کریں", signedInAs: "سائن ان بطور"
   },
   es: {
-    home: "Inicio", feed: "Noticias", learn: "Aprender", academy: "Academia", corporate: "Corporativo",
+    home: "Inicio", learn: "Aprender", academy: "Academia", corporate: "Corporativo",
     courses: "Cursos", blog: "Blog", scholarships: "Becas",
     partners: "Nuestros Socios", donate: "Donar", about: "Acerca de", contact: "Contacto",
     instructorApplication: "Enseña con Nosotros",
@@ -138,7 +138,7 @@ const translations: Record<string, any> = {
     welcome: "Bienvenido,", selectLang: "Seleccionar Idioma", editProfile: "Editar Perfil", signedInAs: "Conectado como"
   },
   zh: {
-    home: "首页", feed: "动态", learn: "学习", academy: "学院", corporate: "企业服务",
+    home: "首页", learn: "学习", academy: "学院", corporate: "企业服务",
     courses: "课程", blog: "博客", scholarships: "奖学金",
     partners: "合作伙伴", donate: "捐赠", about: "关于我们", contact: "联系我们",
     instructorApplication: "成为讲师",
@@ -148,7 +148,7 @@ const translations: Record<string, any> = {
     welcome: "欢迎，", selectLang: "选择语言", editProfile: "编辑资料", signedInAs: "当前登录为"
   },
   hi: {
-    home: "होम", feed: "फ़ीड", learn: "सीखें", academy: "अकादमी", corporate: "कॉर्पोरेट",
+    home: "होम", learn: "सीखें", academy: "अकादमी", corporate: "कॉर्पोरेट",
     courses: "पाठ्यक्रम", blog: "ब्लॉग", scholarships: "छात्रवृत्तियां",
     partners: "हमारे साझेदार", donate: "दान करें", about: "हमारे बारे में", contact: "संपर्क करें",
     instructorApplication: "हमारे साथ पढ़ाएं",
@@ -158,7 +158,7 @@ const translations: Record<string, any> = {
     welcome: "स्वागत है,", selectLang: "भाषा चुनें", editProfile: "प्रोफ़ाइल संपादित करें", signedInAs: "के रूप में साइन इन हैं"
   },
   it: {
-    home: "Home", feed: "Feed", learn: "Impara", academy: "Accademia", corporate: "Corporate",
+    home: "Home", learn: "Impara", academy: "Accademia", corporate: "Corporate",
     courses: "Corsi", blog: "Blog", scholarships: "Borse di studio",
     partners: "Nostri Partner", donate: "Dona", about: "Chi siamo", contact: "Contatti",
     instructorApplication: "Insegna con noi",
@@ -168,7 +168,7 @@ const translations: Record<string, any> = {
     welcome: "Benvenuto,", selectLang: "Seleziona Lingua", editProfile: "Modifica Profilo", signedInAs: "Accesso effettuato come"
   },
   pt: {
-    home: "Início", feed: "Feed", learn: "Aprender", academy: "Academia", corporate: "Corporativo",
+    home: "Início", learn: "Aprender", academy: "Academia", corporate: "Corporativo",
     courses: "Cursos", blog: "Blog", scholarships: "Bolsas de Estudo",
     partners: "Nossos Parceiros", donate: "Doar", about: "Sobre Nós", contact: "Contato",
     instructorApplication: "Ensine Conosco",
@@ -178,7 +178,7 @@ const translations: Record<string, any> = {
     welcome: "Bem-vindo,", selectLang: "Selecionar Idioma", editProfile: "Editar Perfil", signedInAs: "Conectado como"
   },
   ja: {
-    home: "ホーム", feed: "フィード", learn: "学習", academy: "アカデミー", corporate: "法人サービス",
+    home: "ホーム", learn: "学習", academy: "アカデミー", corporate: "法人サービス",
     courses: "コース一覧", blog: "ブログ", scholarships: "奨学金",
     partners: "提携パートナー", donate: "寄付する", about: "当校について", contact: "お問い合わせ",
     instructorApplication: "講師として教える",
@@ -188,7 +188,7 @@ const translations: Record<string, any> = {
     welcome: "ようこそ、", selectLang: "言語を選択", editProfile: "プロフィール編集", signedInAs: "ログイン中:"
   },
   ko: {
-    home: "홈", feed: "피드", learn: "학습", academy: "아카데미", corporate: "기업 서비스",
+    home: "홈", learn: "학습", academy: "아카데미", corporate: "기업 서비스",
     courses: "강좌 목록", blog: "블로그", scholarships: "장학금",
     partners: "공식 파트너", donate: "후원하기", about: "소개", contact: "문의하기",
     instructorApplication: "강사 지원",
@@ -198,7 +198,7 @@ const translations: Record<string, any> = {
     welcome: "환영합니다,", selectLang: "언어 선택", editProfile: "프로필 수정", signedInAs: "로그인 계정:"
   },
   nl: {
-    home: "Home", feed: "Feed", learn: "Leren", academy: "Academie", corporate: "Zakelijk",
+    home: "Home", learn: "Leren", academy: "Academie", corporate: "Zakelijk",
     courses: "Cursussen", blog: "Blog", scholarships: "Beurzen",
     partners: "Onze Partners", donate: "Doneren", about: "Over Ons", contact: "Contact",
     instructorApplication: "Docent Worden",
@@ -208,7 +208,7 @@ const translations: Record<string, any> = {
     welcome: "Welkom,", selectLang: "Selecteer Taal", editProfile: "Profiel Bewerken", signedInAs: "Aangemeld als"
   },
   uz: {
-    home: "Bosh sahifa", feed: "Tasma", learn: "Ta'lim", academy: "Akademiya", corporate: "Korporativ",
+    home: "Bosh sahifa", learn: "Ta'lim", academy: "Akademiya", corporate: "Korporativ",
     courses: "Kurslar", blog: "Blog", scholarships: "Grantlar",
     partners: "Hamkorlarimiz", donate: "Xayriya qilish", about: "Biz haqimizda", contact: "Aloqa",
     instructorApplication: "Biz bilan dars bering",
@@ -218,7 +218,7 @@ const translations: Record<string, any> = {
     welcome: "Xush kelibsiz,", selectLang: "Tilni tanlang", editProfile: "Profilni tahrirlash", signedInAs: "Tizimga kirilgan:"
   },
   id: {
-    home: "Beranda", feed: "Feed", learn: "Belajar", academy: "Akademi", corporate: "Korporat",
+    home: "Beranda", learn: "Belajar", academy: "Akademi", corporate: "Korporat",
     courses: "Kursus", blog: "Blog", scholarships: "Beasiswa",
     partners: "Mitra Kami", donate: "Donasi", about: "Tentang Kami", contact: "Kontak",
     instructorApplication: "Mengajar Bersama Kami",

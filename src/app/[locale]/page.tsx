@@ -9,7 +9,7 @@ import {
   ArrowRight, ShieldCheck, Globe, Cpu, TrendingUp, ShoppingCart, 
   CreditCard, Smartphone, Award, Trophy, ChevronRight, ChevronDown,
   CheckCircle2, Building, Zap, Users, GraduationCap, Clock, Sparkles, Quote, Volume2, VolumeX, Download,
-  Bell, Home, BookOpen, Wallet, User, LayoutGrid, Radio, Rss, Menu, Flame, 
+  Bell, Home, BookOpen, Wallet, User, LayoutGrid, Radio, Menu, Flame, 
   PlayCircle, Heart, Search, Video, LogOut, MessageSquare, Plus, FileText, Bookmark, Calendar
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -430,9 +430,6 @@ export default function LocalizedHome() {
       { id: '1', title: 'Web & App Development with AI', instructor_name: 'Shaheen Safi', price: '$90.00', category: 'MASTERCLASS', language: 'English, DARI' },
       { id: '2', title: 'Shopify Masterclass Pro', instructor_name: 'Shaheen Safi', price: '$150.00', category: 'E-COMMERCE', language: 'English' }
     ],
-    feed: [
-      { id: '1', profiles: { first_name: 'Shaheen', last_name: 'Safi', avatar_url: '' }, created_at: '2026-08-14', title: 'Gaming Room', content: 'Call Of duty', image_url: 'https://images.unsplash.com/photo-1598550476439-6847785fcea6?w=500&q=80' }
-    ],
     liveClasses: [
       { id: '1', class_name: 'Shopify Main Batch', schedule_info: 'Mon, Wed, Fri, Tuesday, Wednesday, Sunday • 18:00' }
     ]
@@ -465,12 +462,10 @@ export default function LocalizedHome() {
 
         // Fetch App Mockup Data from Database
         const { data: coursesData } = await supabase.from('courses').select('id, title, instructor_name, price, category, language').limit(3);
-        const { data: feedData } = await supabase.from('discussion_posts').select('id, title, content, created_at, image_url, profiles(first_name, last_name, avatar_url)').order('created_at', { ascending: false }).limit(3);
         const { data: classesData } = await supabase.from('class_groups').select('id, class_name, schedule_info').eq('is_active', true).limit(2);
 
         setAppData(prev => ({
           courses: coursesData && coursesData.length > 0 ? (coursesData as any) : prev.courses,
-          feed: feedData && feedData.length > 0 ? (feedData as any) : prev.feed,
           liveClasses: classesData && classesData.length > 0 ? (classesData as any) : prev.liveClasses
         }));
 
@@ -1597,45 +1592,6 @@ export default function LocalizedHome() {
                       </div>
                     )}
 
-                    {/* TAB 4: FEED */}
-                    {activeAppTab === 'feed' && (
-                      <div className="px-4 pt-12 flex flex-col gap-4 animate-[fadeIn_0.3s_ease-out]">
-                        <div className="flex justify-between items-center w-full">
-                           <h3 className="text-2xl font-black">{dict.app.feedTitle}</h3>
-                           <div className="w-8 h-8 rounded-full bg-pink-100 flex items-center justify-center text-[#d81b60]">
-                              <Bell size={14} />
-                           </div>
-                        </div>
-
-                        <div className="relative">
-                           <Search size={14} className="absolute left-4 top-1/2 -translate-y-1/2 text-neutral-400" />
-                           <input type="text" placeholder={dict.app.searchFeed} className="w-full bg-white border border-neutral-100 rounded-2xl py-3 pl-10 pr-4 text-[12px] font-medium shadow-sm outline-none placeholder:text-neutral-400" />
-                        </div>
-
-                        <div className="flex flex-col gap-5 pb-10">
-                           {appData.feed.map((post, i) => (
-                             <div key={post.id || i} className="bg-white rounded-[2rem] shadow-sm border border-neutral-100 p-4">
-                                <div className="flex items-center gap-3 mb-3">
-                                   <div className="w-10 h-10 rounded-full bg-neutral-200 overflow-hidden flex-shrink-0">
-                                     {post.profiles?.avatar_url && <img src={post.profiles.avatar_url} className="w-full h-full object-cover" />}
-                                   </div>
-                                   <div>
-                                      <h4 className="text-[13px] font-black">{post.profiles?.first_name || 'Shaheen'} {post.profiles?.last_name || 'Safi'}</h4>
-                                      <p className="text-[9px] text-neutral-400 flex items-center gap-1"><Globe size={8}/> {new Date(post.created_at).toISOString().split('T')[0]}</p>
-                                   </div>
-                                </div>
-                                <span className="bg-pink-100 text-[#d81b60] text-[9px] font-black px-2 py-1 rounded-lg mb-2 inline-block">🚀 Excited</span>
-                                <h4 dir="auto" className="text-[15px] font-black mb-1 text-start">{post.title}</h4>
-                                <p dir="auto" className="text-[12px] text-neutral-600 mb-3 text-start">{post.content}</p>
-                                <div className="w-full h-56 bg-neutral-100 rounded-2xl overflow-hidden relative">
-                                   <img src={post.image_url || '/hero.png'} className="w-full h-full object-cover" alt="Post" />
-                                </div>
-                             </div>
-                           ))}
-                        </div>
-                      </div>
-                    )}
-
                     {/* TAB 5: MENU */}
                     {activeAppTab === 'menu' && (
                       <div className="px-4 pt-12 flex flex-col gap-4 animate-[fadeIn_0.3s_ease-out]">
@@ -1692,8 +1648,6 @@ export default function LocalizedHome() {
                   {/* --- BOTTOM NAVIGATION BAR --- */}
                   <div className="absolute bottom-0 w-full h-[72px] bg-white border-t border-neutral-200 flex justify-around items-center px-1 z-20 rounded-b-[2.2rem] shadow-[0_-5px_20px_rgba(0,0,0,0.03)]">
                      
-                     {activeAppTab !== 'feed' ? (
-                       <>
                          <button onClick={() => setActiveAppTab('overview')} className={`flex flex-col items-center justify-center w-14 h-14 rounded-2xl transition-all ${activeAppTab === 'overview' ? 'bg-pink-100 text-[#d81b60]' : 'text-neutral-400'}`}>
                            <LayoutGrid size={18} />
                            <span className="text-[8px] font-black uppercase mt-1 tracking-wider">{dict.app.overview}</span>
@@ -1706,39 +1660,11 @@ export default function LocalizedHome() {
                            <Radio size={18} />
                            <span className="text-[8px] font-black uppercase mt-1 tracking-wider">{dict.app.live}</span>
                          </button>
-                         <button onClick={() => setActiveAppTab('feed')} className={`flex flex-col items-center justify-center w-14 h-14 rounded-2xl transition-all ${activeAppTab === 'feed' ? 'bg-pink-100 text-[#d81b60]' : 'text-neutral-400'}`}>
-                           <Rss size={18} />
-                           <span className="text-[8px] font-black uppercase mt-1 tracking-wider">{dict.app.feed}</span>
-                         </button>
                          <button onClick={() => setActiveAppTab('menu')} className={`flex flex-col items-center justify-center w-14 h-14 rounded-2xl transition-all ${activeAppTab === 'menu' ? 'bg-pink-100 text-[#d81b60]' : 'text-neutral-400'}`}>
                            <Menu size={18} />
                            <span className="text-[8px] font-black uppercase mt-1 tracking-wider">{dict.app.menu}</span>
                          </button>
-                       </>
-                     ) : (
-                       <>
-                         <button onClick={() => setActiveAppTab('feed')} className="flex flex-col items-center justify-center w-14 h-14 bg-pink-100 text-[#d81b60] rounded-2xl">
-                           <LayoutGrid size={18} />
-                           <span className="text-[8px] font-black uppercase mt-1 tracking-wider">{dict.app.feed}</span>
-                         </button>
-                         <button className="flex flex-col items-center justify-center w-14 h-14 text-neutral-400 hover:text-[#d81b60] transition-colors">
-                           <Users size={18} />
-                           <span className="text-[8px] font-black uppercase mt-1 tracking-wider">{dict.app.friends}</span>
-                         </button>
-                         <button className="flex flex-col items-center justify-center w-16 h-16 bg-[#d81b60] text-white rounded-full shadow-lg transform -translate-y-4 hover:scale-105 transition-transform">
-                           <Plus size={24} />
-                           <span className="text-[8px] font-black uppercase mt-0.5 tracking-wider">{dict.app.post}</span>
-                         </button>
-                         <button className="flex flex-col items-center justify-center w-14 h-14 text-neutral-400 hover:text-[#d81b60] transition-colors">
-                           <User size={18} />
-                           <span className="text-[8px] font-black uppercase mt-1 tracking-wider">{dict.app.profile}</span>
-                         </button>
-                         <button onClick={() => setActiveAppTab('overview')} className="flex flex-col items-center justify-center w-14 h-14 text-neutral-400 hover:text-red-500 transition-colors">
-                           <LogOut size={18} />
-                           <span className="text-[8px] font-black uppercase mt-1 tracking-wider">{dict.app.exit}</span>
-                         </button>
-                       </>
-                     )}
+
                   </div>
 
                 </div>

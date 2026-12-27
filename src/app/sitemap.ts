@@ -73,11 +73,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       // واکشی دوره‌ها
       const { data: courses } = await supabase
         .from('courses')
-        .select('id, created_at, updated_at');
+        .select('id, created_at');
 
       if (courses && courses.length > 0) {
         for (const course of courses) {
-          const modDate = course.updated_at ? new Date(course.updated_at) : currentDate;
+          const modDate = course.created_at ? new Date(course.created_at) : currentDate;
           // ثبت برای زبان‌های اصلی و محلی
           for (const locale of ['en', 'fa', 'ps']) {
             sitemapEntries.push({
@@ -93,13 +93,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       // واکشی بورسیه‌های تحصیلی فعال
       const { data: scholarships } = await supabase
         .from('scholarships')
-        .select('slug, language, created_at, updated_at')
+        .select('slug, language, created_at')
         .eq('is_active', true);
 
       if (scholarships && scholarships.length > 0) {
         for (const item of scholarships) {
           const itemLocale = item.language || 'en';
-          const modDate = item.updated_at ? new Date(item.updated_at) : currentDate;
+          const modDate = item.created_at ? new Date(item.created_at) : currentDate;
 
           sitemapEntries.push({
             url: `${BASE_URL}/${itemLocale}/scholarships/${item.slug}`,
@@ -129,13 +129,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       // واکشی مقالات منتشر شده وبلاگ
       const { data: blogs } = await supabase
         .from('blogs')
-        .select('slug, language, created_at, updated_at')
+        .select('slug, language, created_at')
         .eq('is_published', true);
 
       if (blogs && blogs.length > 0) {
         for (const blog of blogs) {
           const blogLocale = blog.language || 'en';
-          const modDate = blog.updated_at ? new Date(blog.updated_at) : currentDate;
+          const modDate = blog.created_at ? new Date(blog.created_at) : currentDate;
 
           sitemapEntries.push({
             url: `${BASE_URL}/${blogLocale}/blog/${blog.slug}`,

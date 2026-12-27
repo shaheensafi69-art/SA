@@ -150,7 +150,7 @@ export const getAppDict: Record<string, GetAppI18n> = {
     isRtl: false,
     badge: "Official Ecosystem Apps",
     title: "Download Safi Academy App",
-    subtitle: "Enjoy ultra-fast, seamless access to Agora live video classes, student & teacher dashboards, and the community feed on Windows, Mac, and Mobile.",
+    subtitle: "Enjoy ultra-fast access to Agora live video classes and student and teacher dashboards on Windows, Mac, and Mobile.",
     recommended: "Recommended for your device",
     allPlatforms: "All Platforms",
     windowsTab: "Windows",

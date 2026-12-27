@@ -236,8 +236,6 @@ export default function TeacherLayout({ children }: { children: React.ReactNode 
     switch (id) {
       case "overview":
         return "from-blue-500/20 to-blue-500/5 text-blue-400 border-blue-500/30";
-      case "feed":
-        return "from-pink-500/20 to-pink-500/5 text-pink-400 border-pink-500/30";
       case "announcements":
         return "from-orange-500/20 to-orange-500/5 text-orange-400 border-orange-500/30";
       case "courses":

@@ -3,6 +3,7 @@ import ConditionalLayout from "@/components/ConditionalLayout";
 import type { Metadata } from "next";
 
 import OrganizationSchema from "@/components/seo/OrganizationSchema";
+import WebPushManager from "@/components/WebPushManager";
 
 export function generateStaticParams() {
   return [
@@ -88,6 +89,7 @@ export default async function DynamicLocaleLayout({
         }}
       />
       <OrganizationSchema />
+      <WebPushManager />
       <ConditionalLayout>
         {children}
       </ConditionalLayout>

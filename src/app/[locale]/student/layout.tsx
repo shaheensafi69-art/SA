@@ -78,7 +78,6 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const getMenuColor = (id: string) => {
     switch (id) {
       case "overview": return "from-blue-500/20 to-blue-500/5 text-blue-400 border-blue-500/30";
-      case "feed": return "from-pink-500/20 to-pink-500/5 text-pink-400 border-pink-500/30";
       case "profile": return "from-emerald-500/20 to-emerald-500/5 text-emerald-400 border-emerald-500/30";
       case "notifications": return "from-indigo-500/20 to-indigo-500/5 text-indigo-400 border-indigo-500/30";
       case "announcements": return "from-orange-500/20 to-orange-500/5 text-orange-400 border-orange-500/30";

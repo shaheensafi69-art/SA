@@ -147,7 +147,7 @@ export function getApprovalEmailHtml({
           <tr>
             <td align="center" style="padding: 22px 20px; border-top: 1px solid rgba(255, 255, 255, 0.05); font-size: 11px; color: #71717a; background-color: #07070b; text-align: center; line-height: 1.6;">
               &copy; 2026 <strong>Safi Academy</strong>. Dedicated to Academic Integrity & Global Empowerment.<br>
-              Offices: London &bull; Kabul &bull; Dubai &bull; <a href="https://safiacademy.org" style="color: #a1a1aa; text-decoration: none;">safiacademy.org</a> &bull; info@safiacademy.org
+              Offices: London &bull; Kabul &bull; Dubai &bull; <a href="https://safiacademy.org" style="color: #a1a1aa; text-decoration: none;">safiacademy.org</a> &bull; admissions@safiacademy.org
             </td>
           </tr>
 
@@ -272,7 +272,7 @@ export function getRejectionEmailHtml({
           <tr>
             <td align="center" style="padding: 22px 20px; border-top: 1px solid rgba(255, 255, 255, 0.05); font-size: 11px; color: #71717a; background-color: #06060a; text-align: center; line-height: 1.6;">
               &copy; 2026 <strong>Safi Academy</strong>. Dedicated to Academic Integrity & Global Empowerment.<br>
-              Offices: London &bull; Kabul &bull; Dubai &bull; <a href="https://safiacademy.org" style="color: #a1a1aa; text-decoration: none;">safiacademy.org</a> &bull; info@safiacademy.org
+              Offices: London &bull; Kabul &bull; Dubai &bull; <a href="https://safiacademy.org" style="color: #a1a1aa; text-decoration: none;">safiacademy.org</a> &bull; admissions@safiacademy.org
             </td>
           </tr>
 
@@ -321,9 +321,9 @@ export async function sendInstructorDecisionEmail({
   // SMTP configuration parameters
   const smtpHost = process.env.SMTP_HOST || "smtp.hostinger.com";
   const smtpPort = Number(process.env.SMTP_PORT) || 465;
-  const smtpUser = process.env.SMTP_USER || "info@safiacademy.org";
+  const smtpUser = process.env.SMTP_USER || "no-reply@safiacademy.org";
   const smtpPass = process.env.SMTP_PASS || "Jan##123@@";
-  const fromEmail = process.env.SMTP_FROM || `"Safi Academy" <info@safiacademy.org>`;
+  const fromEmail = process.env.SMTP_FROM || `"Safi Academy" <no-reply@safiacademy.org>`;
   const cronSecret = process.env.CRON_SECRET_KEY || "Hhu9HU8RmfP8RJ4lep24KMmku2GVY2+7ch8zTpPCxsA=";
 
   // 1. Try Direct SMTP first (Works natively on Vercel AWS in production)

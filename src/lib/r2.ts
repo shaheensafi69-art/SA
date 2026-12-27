@@ -153,6 +153,22 @@ export async function uploadToR2(
   return `${PUBLIC_DOMAIN}/${key}`;
 }
 
+export const R2_FOLDERS = {
+  profiles: 'profiles',
+  editorial: 'editorial',
+  classRecordings: 'class-recordings',
+} as const;
+
+export function buildClassRecordingFolder(classId: string, className?: string): string {
+  const slug = (className || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  const safeId = classId.replace(/[^a-zA-Z0-9_-]/g, '');
+  const folder = slug ? `${slug}_${safeId}` : safeId;
+  return `${R2_FOLDERS.classRecordings}/${folder}`;
+}
+
 export async function deleteFromR2(key: string): Promise<void> {
   const command = new DeleteObjectCommand({
     Bucket: BUCKET_NAME,

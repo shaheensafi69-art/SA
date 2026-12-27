@@ -374,7 +374,7 @@ function TeacherOnboardingForm() {
             Return to Homepage
           </Link>
           <a
-            href="mailto:info@safiacademy.org"
+            href="mailto:admissions@safiacademy.org"
             className="px-5 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-black font-black text-xs transition-all shadow-[0_0_20px_rgba(245,158,11,0.3)]"
           >
             Contact Admissions Board

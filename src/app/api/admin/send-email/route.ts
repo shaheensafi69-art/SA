@@ -56,9 +56,9 @@ export async function POST(req: NextRequest) {
     // Resolve SMTP settings (from passed config or env)
     const host = smtpConfig?.host || process.env.SMTP_HOST || "smtp.hostinger.com";
     const port = Number(smtpConfig?.port || process.env.SMTP_PORT) || 465;
-    const user = smtpConfig?.user || process.env.SMTP_USER || "info@safiacademy.org";
+    const user = smtpConfig?.user || process.env.SMTP_USER || "no-reply@safiacademy.org";
     const pass = smtpConfig?.pass || process.env.SMTP_PASS || "Jan##123@@";
-    const from = smtpConfig?.from || process.env.SMTP_FROM || `"Safi Academy" <info@safiacademy.org>`;
+    const from = smtpConfig?.from || process.env.SMTP_FROM || `"Safi Academy" <no-reply@safiacademy.org>`;
 
     const transporter = nodemailer.createTransport({
       host,

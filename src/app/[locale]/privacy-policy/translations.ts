@@ -265,7 +265,7 @@ export const privacyTranslations: Record<string, PrivacyTranslation> = {
         }
       ],
       "adHeading": "Google AdSense & Third-Party Advertising Compliance",
-      "adIntro": "Safi Academy uses Google AdSense and accredited third-party advertising partners to display non-intrusive advertisements on select community and feed pages.",
+      "adIntro": "Safi Academy uses Google AdSense and accredited third-party advertising partners to display non-intrusive advertisements on selected pages.",
       "adBullets": [
         {
           "lead": "Third-Party Vendors",
@@ -281,7 +281,7 @@ export const privacyTranslations: Record<string, PrivacyTranslation> = {
         },
         {
           "lead": "Privacy Safeguards",
-          "text": "Safi Academy never transfers student identity records to ad brokers and limits ad units to non-disruptive, native feed placements."
+          "text": "Safi Academy never transfers student identity records to ad brokers and limits ad units to non-disruptive placements."
         }
       ]
     },
