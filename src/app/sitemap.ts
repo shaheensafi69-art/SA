@@ -12,6 +12,7 @@ const PUBLIC_ROUTES = [
   '/scholarships',
   '/blog',
   '/founder/shaheen-safi',
+  '/founder/faisal-salem',
   '/hosting',
   '/business-formation',
   '/bank-account-service',

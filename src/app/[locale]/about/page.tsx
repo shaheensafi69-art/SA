@@ -287,6 +287,14 @@ export default function AboutPage() {
       image: "/team/mobin.jpeg",
       borderClass: "border-cyan-500/30 hover:border-cyan-500",
       textClass: "text-cyan-400",
+    },
+    {
+      name: fDict.faisalSalem.name,
+      role: fDict.faisalSalem.role,
+      slug: "faisal-salem",
+      image: "/team/faisal-salem.webp",
+      borderClass: "border-violet-500/30 hover:border-violet-500",
+      textClass: "text-violet-400",
     }
   ];
   const [teachers, setTeachers] = useState<TeacherInfo[]>([]);
@@ -548,7 +556,7 @@ export default function AboutPage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
           {teamMembers.map((member) => (
             <Interactive3DCard
               key={member.slug}

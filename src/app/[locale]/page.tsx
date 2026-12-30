@@ -588,6 +588,14 @@ export default function LocalizedHome() {
       image: "/team/mobin.jpeg",
       link: `/${currentLocale}/founder/mobin-hassani`,
       bio: fDict.mobinHassani.bio
+    },
+    {
+      name: fDict.faisalSalem.name,
+      role: fDict.faisalSalem.role,
+      title: fDict.faisalSalem.role,
+      image: "/team/faisal-salem.webp",
+      link: `/${currentLocale}/founder/faisal-salem`,
+      bio: fDict.faisalSalem.bio
     }
   ];
 
